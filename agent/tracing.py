@@ -50,21 +50,22 @@ class Trace:
     def error(self, where: str, err: str) -> None:
         self.record["errors"].append({"span": where, "error": err})
 
-    def llm_usage(self, model: str, usage, ms: float, stop_reason: str | None) -> None:
-        get = (lambda k: getattr(usage, k, 0) or 0) if usage is not None else (lambda k: 0)
+    def llm_usage(self, model: str, *, input_tokens: int | None = 0, output_tokens: int | None = 0,
+                  thinking_tokens: int | None = 0, cached_tokens: int | None = 0,
+                  ms: float = 0.0, stop_reason: str | None = None) -> None:
         call = {
             "model": model,
-            "input_tokens": get("input_tokens"),
-            "output_tokens": get("output_tokens"),
-            "cache_read_tokens": get("cache_read_input_tokens"),
-            "cache_write_tokens": get("cache_creation_input_tokens"),
+            "input_tokens": input_tokens or 0,          # Gemini: includes cached tokens
+            "output_tokens": output_tokens or 0,
+            "thinking_tokens": thinking_tokens or 0,    # billed as output
+            "cached_tokens": cached_tokens or 0,
             "ms": round(ms, 1),
             "stop_reason": stop_reason,
         }
         p_in, p_out, p_cache = config.PRICES.get(model, (0, 0, 0))
-        call["cost_usd"] = round(
-            (call["input_tokens"] * p_in + call["cache_write_tokens"] * p_in * 1.25
-             + call["cache_read_tokens"] * p_cache + call["output_tokens"] * p_out) / 1e6, 6)
+        uncached = max(call["input_tokens"] - call["cached_tokens"], 0)
+        call["cost_usd"] = round((uncached * p_in + call["cached_tokens"] * p_cache
+                                  + (call["output_tokens"] + call["thinking_tokens"]) * p_out) / 1e6, 6)
         self.record["llm_calls"].append(call)
 
     def finish(self, **summary) -> dict:
@@ -74,8 +75,10 @@ class Trace:
         self.record["tokens"] = {
             "input": sum(c["input_tokens"] for c in calls),
             "output": sum(c["output_tokens"] for c in calls),
-            "cache_read": sum(c["cache_read_tokens"] for c in calls),
+            "thinking": sum(c["thinking_tokens"] for c in calls),
+            "cached": sum(c["cached_tokens"] for c in calls),
         }
+        self.record["llm_call_count"] = len(calls)
         self.record["cost_usd"] = round(sum(c["cost_usd"] for c in calls), 6)
         self._write()
         return self.record

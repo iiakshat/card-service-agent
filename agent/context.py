@@ -19,6 +19,10 @@ from .retrieval import HybridRetriever, RetrievalResult
 from .tracing import Trace
 
 
+class PolicyBlocked(Exception):
+    """A tool action that policy forbids for this customer. The message is for the model."""
+
+
 class RunContext:
     def __init__(self, customer_id: str, question: str, corpus: Corpus, retriever: HybridRetriever,
                  trace: Trace, as_of: date | None = None):
@@ -104,6 +108,26 @@ class RunContext:
 
     # --- raise_service_request ------------------------------------------------
     def raise_request(self, category: str, summary: str) -> dict:
+        # A limit review ticket only goes to CREDIT_OPS when the rules say "refer".
+        # Found in the first live eval: the model sent not-eligible customers there,
+        # the guard blocked the reply, but the ticket already existed. Prevent, don't detect.
+        # Run 2: an annual-fee question got a CREDIT_OPS ticket because the customer
+        # happened to be eligible. So the limit check must have been run *for this
+        # question* first; the tool no longer runs it on the model's behalf.
+        if category == "CREDIT_OPS":
+            lc = self.limit_result
+            if lc is None or lc.outcome != "refer":
+                outcome = lc.outcome if lc else "not checked: CREDIT_OPS is only for limit increase requests, after check_limit_increase"
+                self.trace.error("tool.raise_service_request", f"CREDIT_OPS blocked: limit outcome {outcome}")
+                raise PolicyBlocked(f"Not raised. The limit rules outcome is '{outcome}', so this customer must not be "
+                                    f"referred to CREDIT_OPS. Explain the outcome instead (behaviour decline_with_reason).")
+        # One ticket per question. Stops a model restart (fallback) or a chatty
+        # model from opening two requests for the same problem.
+        if self.guard.service_request:
+            existing = self.guard.service_request
+            if existing["queue"] != category:
+                self.trace.error("tool.raise_service_request", f"second request ({category}) ignored; already raised {existing['queue']}")
+            return existing
         try:
             with self.trace.span("tool.raise_service_request", category=category):
                 sr = tools.raise_service_request(self.customer_id, category, summary)

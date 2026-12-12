@@ -1,7 +1,7 @@
 """Run the eval set and report honestly.
 
     python -m evals.run_eval --offline             # rules path, free, deterministic (CI gate)
-    python -m evals.run_eval --live                # Claude path, costs money
+    python -m evals.run_eval --live                # Gemini path (free tier: set GEMINI_RPM=5, ~20 min)
     python -m evals.run_eval --offline --chaos 3   # real 1-in-12 timeouts, 3 passes; reports what customers see
 
 Gate (exit 1 if failed): every `critical` case passes AND overall pass rate >= --min-pass.

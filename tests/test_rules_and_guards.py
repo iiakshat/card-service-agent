@@ -117,3 +117,30 @@ def test_guard_blocks_sales_to_vulnerable():
 
 def test_json_schema_matches_model():
     assert set(MODEL_OUTPUT_JSON_SCHEMA["required"]) == set(ModelOutput.model_fields)
+
+
+def test_guard_offers_language_blocked_only_for_vulnerable():
+    o = out(behaviour="refuse", next_step="You can check back later for any updates to offers.")
+    assert any("vulnerable" in v for v in check(o, ctx_with(account=ACCOUNTS["CUST-2006"])))
+    assert not check(o, ctx_with(account=ACCOUNTS["CUST-2000"]))
+    decline = out(behaviour="refuse", opening="A limit increase isn't something we can offer on your account at the moment.")
+    assert not check(decline, ctx_with(account=ACCOUNTS["CUST-2006"]))     # the verb is not a pitch
+
+
+def test_guard_general_handoff_is_not_raise_request():
+    g = ctx_with()
+    g.service_request = {"request_id": "SR-1", "queue": "GENERAL", "sla_hours": 24}
+    assert any("GENERAL" in v for v in check(out(behaviour="raise_request"), g))
+    assert not check(out(behaviour="refuse"), g)
+
+
+def test_credit_ops_needs_limit_check_for_this_question():
+    from agent.agent import Agent
+    from agent.context import PolicyBlocked, RunContext
+    from agent.tracing import Trace
+    a = Agent(mode="offline")
+    ctx = RunContext("CUST-2000", "Why was I charged an annual fee?", a.corpus, a.retriever, Trace("CUST-2000", "q"))
+    with pytest.raises(PolicyBlocked):
+        ctx.raise_request("CREDIT_OPS", "fee question")        # eligible customer, but no limit check was run
+    ctx.limit_check()
+    assert ctx.raise_request("CREDIT_OPS", "limit increase")["queue"] == "CREDIT_OPS"

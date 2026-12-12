@@ -9,7 +9,7 @@ on:
 jobs:
   offline:
     # Free and deterministic: tools, rules, retrieval, guards, the rules-fallback
-    # answers, and the Claude loop against a scripted fake client.
+    # answers, and the Gemini loop against a scripted fake client.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -21,13 +21,15 @@ jobs:
       - run: TOOLS_SEED=7 python -m evals.run_eval --offline --chaos 5
 
   live:
-    # Costs money, so only when prompts/agent code change on main or on demand.
+    # Uses quota (and money on a paid key), so only when prompts/agent code change on main, or on demand.
+    # On the free tier this takes ~30 min because of the 5 requests/min limit.
     # Gate is the same: all critical cases, >= 85% overall.
     needs: offline
     if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     env:
-      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_RPM: ${{ vars.GEMINI_RPM || '5' }}   # free tier is 5/min/model; set the repo variable to 0 on a paid key
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 2 }
@@ -37,10 +39,10 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] || git diff --name-only HEAD~1 | grep -qE '^(prompts/|agent/)'; then
             echo "run=1" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-python@v5
-        if: steps.diff.outputs.run == '1' && env.ANTHROPIC_API_KEY != ''
+        if: steps.diff.outputs.run == '1' && env.GEMINI_API_KEY != ''
         with: { python-version: "3.12" }
-      - if: steps.diff.outputs.run == '1' && env.ANTHROPIC_API_KEY != ''
+      - if: steps.diff.outputs.run == '1' && env.GEMINI_API_KEY != ''
         run: pip install -r requirements.txt && python -m evals.run_eval --live --min-pass 0.85
-      - if: steps.diff.outputs.run == '1' && env.ANTHROPIC_API_KEY != ''
+      - if: steps.diff.outputs.run == '1' && env.GEMINI_API_KEY != ''
         uses: actions/upload-artifact@v4
         with: { name: live-eval, path: evals/results/latest_live.json }

@@ -1,4 +1,4 @@
-anthropic>=2.20
+google-genai>=3.9
 pydantic>=2.7
 numpy>=1.26
 pytest>=8

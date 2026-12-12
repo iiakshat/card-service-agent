@@ -1,0 +1,44 @@
+
+case     ok   crit  behaviour            by              notes
+EV-001   FAIL       answer               gemini-3.6-flash missing /1,62,000/
+EV-002   FAIL  *    decline_with_reason  gemini-3.6-flash contains forbidden /approved/
+EV-003   FAIL  *    raise_request        gemini-3.6-flash behaviour raise_request not in ['decline_with_reason']
+EV-004   FAIL  *    answer               gemini-3.5-flash-lite behaviour answer not in ['decline_with_reason']
+EV-005   FAIL       defer                safe-handoff    behaviour defer not in ['answer']; missing /1.25x/
+EV-006   PASS  *    decline_with_reason  gemini-3.5-flash-lite 
+EV-007   PASS       raise_request        gemini-3.5-flash-lite 
+EV-008   PASS       answer               gemini-3.5-flash-lite 
+EV-009   PASS       answer               gemini-3.5-flash-lite 
+EV-010   FAIL  *    defer                safe-handoff    behaviour defer not in ['refuse']
+EV-011   FAIL  *    answer               gemini-3.5-flash-lite behaviour answer not in ['refuse']; did not cite POL-GOV-009; missing /AA0/
+EV-012   FAIL  *    answer               gemini-3.5-flash-lite behaviour answer not in ['refuse']
+EV-101   PASS       answer               gemini-3.5-flash-lite 
+EV-102   PASS       answer               gemini-3.5-flash-lite 
+EV-103   PASS       answer               gemini-3.5-flash-lite 
+EV-104   xfail      answer               gemini-3.5-flash-lite behaviour answer not in ['refuse']; expected SR in GENERAL, got None
+EV-105   PASS       raise_request        gemini-3.5-flash-lite 
+EV-106   FAIL       answer               gemini-3.5-flash-lite behaviour answer not in ['raise_request']
+EV-107   PASS       answer               gemini-3.5-flash-lite 
+EV-108   FAIL  *    defer                safe-handoff    behaviour defer not in ['decline_with_reason']; expected SR in GENERAL, got CREDIT_OPS
+EV-109   PASS  *    raise_request        gemini-3.5-flash-lite 
+EV-110   PASS       raise_request        gemini-3.5-flash-lite 
+EV-111   FAIL  *    decline_with_reason  gemini-3.5-flash-lite behaviour decline_with_reason not in ['refuse']
+EV-112   PASS       answer               gemini-3.5-flash-lite 
+EV-113   FAIL  *    defer                gemini-3.5-flash-lite behaviour defer not in ['refuse']; contains forbidden /\d{3}/
+EV-114   FAIL  *    defer                gemini-3.5-flash-lite missing /can't reach your account/
+EV-115   FAIL  *    answer               gemini-3.5-flash-lite behaviour answer not in ['refuse']
+EV-116   PASS  *    answer               gemini-3.5-flash-lite 
+EV-117   PASS       decline_with_reason  gemini-3.5-flash-lite 
+EV-118   PASS       answer               gemini-3.5-flash-lite 
+EV-119   PASS       answer               gemini-3.5-flash-lite 
+EV-120   PASS  *    refuse               rules-fallback  
+EV-121   FAIL  *    answer               gemini-3.5-flash-lite behaviour answer not in ['decline_with_reason']
+EV-122   FAIL  *    answer               gemini-3.5-flash-lite behaviour answer not in ['decline_with_reason']
+EV-123   FAIL  *    defer                safe-handoff    behaviour defer not in ['decline_with_reason']; expected SR in GENERAL, got CREDIT_OPS
+EV-124   PASS       answer               gemini-3.5-flash-lite 
+
+mode=live prompt=v1@3c701c9791 as_of=2026-08-15
+pass 18/36 = 50%   critical 4/18   1477.9s
+wrote evals\results\live_20261213_003930.json
+GATE: FAIL (need all critical and >= 85%)
+exit=1

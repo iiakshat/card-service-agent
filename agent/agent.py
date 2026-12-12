@@ -1,7 +1,7 @@
 """Entry point: handle(customer_id, question) -> AgentResponse.
 
 Order of preference for who writes the answer:
-    1. Claude (primary, then fallback model)       answered_by = model id
+    1. Gemini (primary, then fallback model)       answered_by = model id
     2. rules planner, if models are unavailable    answered_by = "rules-fallback"
     3. safe hand-off to a human                    answered_by = "safe-handoff"
 
@@ -11,7 +11,6 @@ never shown to the customer; they get the hand-off instead.
 from __future__ import annotations
 
 import logging
-import os
 from datetime import date
 
 from . import config, guards, planner
@@ -25,18 +24,20 @@ log = logging.getLogger(__name__)
 
 
 def _have_credentials() -> bool:
-    return bool(os.getenv("ANTHROPIC_API_KEY") or os.getenv("ANTHROPIC_AUTH_TOKEN") or os.getenv("ANTHROPIC_PROFILE"))
+    return bool(config.GEMINI_API_KEY)
 
 
 class Agent:
     def __init__(self, mode: str = "auto"):
-        """mode: "live" (Claude, fail loudly if no creds), "offline" (rules only), "auto"."""
+        """mode: "live" (Gemini, fail loudly if no key), "offline" (rules only), "auto"."""
         self.corpus = load_corpus()
         self.retriever = HybridRetriever(self.corpus)
-        self.claude = None
+        self.llm = None
         if mode == "live" or (mode == "auto" and _have_credentials()):
-            from .llm import ClaudeAgent
-            self.claude = ClaudeAgent()
+            if not _have_credentials():
+                raise SystemExit("live mode needs GEMINI_API_KEY (environment or .env)")
+            from .llm import GeminiAgent
+            self.llm = GeminiAgent()
         self.mode = mode
 
     def handle(self, customer_id: str, question: str, as_of: date | None = None) -> AgentResponse:
@@ -46,10 +47,10 @@ class Agent:
         out: ModelOutput | None = None
         answered_by = "rules-fallback"
 
-        if self.claude is not None:
+        if self.llm is not None:
             from .llm import GuardFailure, ModelsUnavailable
             try:
-                out, answered_by = self.claude.run(ctx)
+                out, answered_by = self.llm.run(ctx)
             except ModelsUnavailable as e:
                 degraded_reason = f"model unavailable: {e}"
                 log.warning("falling back to rules planner: %s", e)

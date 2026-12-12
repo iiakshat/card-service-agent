@@ -9,7 +9,8 @@
 | `agent/tools.py` | the two supplied tools, to contract |
 | `agent/rules.py` | limit / fee / KYC rules. The only place credit logic lives |
 | `agent/context.py` | per-request tool wrapper: binds customer id, retries, records what was seen |
-| `agent/llm.py` | Claude tool loop, model fallback, guard-repair |
+| `agent/llm.py` | Gemini function-calling loop, model fallback, guard-repair |
+| `scripts/gemini_probe.py` | checks the API pattern works on a given model before anything relies on it |
 | `agent/planner.py` | no-LLM fallback |
 | `agent/guards.py` | checks on every answer |
 | `prompts/system_v1.md` | versioned prompt; version + hash land in every trace and eval result |
@@ -37,20 +38,24 @@
 - **Traces.** One JSON line per request: spans (retrieve, each tool attempt, rules, each LLM turn), errors, per-call tokens (incl. cache read/write), latency, cost, prompt version and hash, cited sources, SR, degraded reason. Names map onto OpenTelemetry spans if it goes to a real collector.
 - **Prompt versioning.** `prompts/system_vN.md`, chosen by `AGENT_PROMPT_VERSION`. The hash is in every trace and eval result, so "which prompt said that" is answerable.
 - **Eval gate in CI.** `.github/workflows/eval.yml`. Every PR: unit tests, offline eval (all critical cases + ≥85%), chaos run. Main or manual, and only when `prompts/` or `agent/` changed: the live eval with the same gate.
-- **Model fallback.** Opus 5.5, then Sonnet 5.5 (sticky for the rest of the request), then the rules planner, then human hand-off. Auth errors skip straight to rules, since another model with the same key won't help. Server-side refusal fallback is enabled (`fallbacks: "default"`).
+- **Model fallback.** gemini-3.5-flash-lite, then gemini-3.1-flash-lite, then the rules planner, then human hand-off. Triggers: 5xx/503 (overloaded), 429 (quota, and each model has its own quota bucket), timeouts, transport errors, safety blocks, empty responses. On a switch the conversation **restarts** on the fallback model, because thought signatures belong to the model that produced them. One service request per question, so a restart can't open a second ticket. Auth errors skip straight to rules, since another model with the same key won't help.
+- **Why these models.** `scripts/gemini_probe.py` on 2026-12-13: gemini-2.5-pro is closed to new users (404); 3.8-flash and 3.7-flash were returning 503 "high demand", and 3.8 took 30-50s per call when it did answer; 3.6-flash, 3.5-flash-lite and 3.1-flash-lite answered in ~0.5-1.5s and passed the tool-loop + structured-answer checks. 3.6-flash was the first choice, but the free tier allows it 20 requests/day, so live run 1 fell back after 4 cases and it was never evaluated; the defaults are the two lite models the evals actually measured. Re-run the probe and the live eval before changing `AGENT_MODEL`.
+- **Structured output on Gemini.** The answer is the arguments of a forced `submit_answer` function call (`mode=ANY`), whose schema is the response schema. On the last allowed turn only `submit_answer` may be called, so the loop always ends. Guard rejections go back as that function's response (`accepted: false` + problems).
 
 ## Scale
 
-**Cost per conversation (estimated, not measured; no live runs yet).** A typical question is 3 model turns: system + tools ≈ 1.5k tokens, plus excerpts and account ≈ 1.5k, so roughly 7k input and 1k output (incl. thinking at low effort) per question.
-- Opus 5.5 ($4/$20 per M): ≈ $0.05 per question, ≈ $0.15 for a 3-question conversation.
-- Sonnet 5.5 ($2/$10): about half. Haiku 5.5 ($0.10/$0.50): about $0.004.
-- At 1M conversations/month that's ≈ $150k on Opus vs ≈ $75k on Sonnet. The point of the eval gate is to let us try the cheaper model and *measure* whether quality holds, rather than guess.
+**Cost per conversation (measured).** Live run 3 on flash-lite: median 3 model calls per question, **mean $0.0024 per question** at paid prices, so ≈ $0.007 for a 3-question conversation and ≈ $7k a month at 1M conversations. One question on gemini-3.6-flash cost $0.015 (4 calls, 9.3k in, 0.3k out, 1.7k thinking), so the stronger model is ~6x the price; ≈ $45k a month, and **3.6-flash prices double on 2027-01-01**. Per-case cost is in `evals/results/live_run*.json` via the traces.
+- Thinking is about 80% of output spend. `AGENT_THINKING_LEVEL=low` is the first lever; measure it with the eval before turning it on.
+- Cheaper again: flash-lite ($0.30 / $2.50, unverified). The eval gate is what lets you try it and *measure* whether quality holds.
+- The free tier costs $0 but caps each model at 5 requests/min, so a 4-call question takes ~45s with pacing. Fine for a demo, unusable for customers.
 
-**Caching.** Top-level `cache_control` is on. The stable prefix (tools + system) is probably under the minimum cacheable size today, so the first turn may not cache; later turns in the same request reuse the growing prefix. Nothing volatile (date, customer id) is in the system prompt; it sits in the user turn, so the prefix stays byte-stable across customers. Retrieval results could be cached per (tenant, corpus version, normalised query). Account state must not be cached beyond a request.
+**Caching.** Nothing volatile (date, customer id) is in the system prompt; it sits in the user turn, so the prefix (system + tool declarations, ≈ 1.4k tokens) is byte-stable across customers. The traces record `cached` tokens per call: it was 0 in the measured runs, so whatever implicit caching the API offers isn't kicking in at this prefix size. An explicit `CachedContent` for system + tools is the next step once volume justifies its storage charge; verify it with the same counter. Retrieval results could be cached per (tenant, corpus version, normalised query). Account state must not be cached beyond a request.
+
+**Latency.** The measured question took ~23s of model time over 4 calls, plus ~20s of free-tier pacing. Levers, in order: fewer calls (the model made one search it didn't use; prefetching account state for account-shaped questions would save a turn), lower thinking level, a paid tier (no pacing), and streaming status to the customer while it works.
 
 **Streaming.** Deliberately not streaming tokens: guards need the full answer before the customer sees any of it. Stream progress events instead, or stream claim by claim after each passes its check.
 
-**Concurrency.** Everything here is sync. For real load: `AsyncAnthropic`, async tools, a per-tenant semaphore sized to rate limits, a circuit breaker on the account service (stop hammering it when it's down and go straight to the degraded reply), and SR creation made idempotent on the server side, not just in-process as it is now.
+**Concurrency.** Everything here is sync. For real load: the SDK's async client (`client.aio`), async tools, a per-tenant semaphore sized to rate limits, a circuit breaker on the account service (stop hammering it when it's down and go straight to the degraded reply), and SR creation made idempotent on the server side, not just in-process as it is now.
 
 **100x corpus, split across tenancies.**
 - Real embedding model, plus a hybrid index (OpenSearch / pgvector + BM25). LSA won't hold.

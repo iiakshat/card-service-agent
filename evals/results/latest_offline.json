@@ -1,7 +1,7 @@
 {
   "mode": "offline",
-  "prompt_version": "v1",
-  "prompt_hash": "3c701c9791",
+  "prompt_version": "v2",
+  "prompt_hash": "54bce8b634",
   "as_of": "2026-08-15",
   "pass_rate": 0.9444444444444444,
   "passed": 34,
@@ -18,7 +18,7 @@
       "answered_by": "rules-fallback",
       "fails": [],
       "message": "I've checked your annual fee against your spend. The annual fee on the Signature card is waived when you spend 4,00,000 in the card year. [POL-FEE-007] Your spend this card year is 1,62,000, which is 2,38,000 short of that threshold, so the fee was charged in line with the fee schedule. [your account, POL-FEE-007] If you think your spend figure is wrong, tell me and I'll raise it for review.",
-      "trace_id": "8c1b6fc40964"
+      "trace_id": "fff301bbada6"
     },
     {
       "case_id": "EV-002",
@@ -29,7 +29,7 @@
       "answered_by": "rules-fallback",
       "fails": [],
       "message": "I've checked your request against our limit policy and I can't increase your limit right now. There is an open dispute on your account, and a limit increase cannot be processed while a dispute is open. [POL-CRD-001, POL-SVC-005, your account] Once that changes, you're welcome to ask again.",
-      "trace_id": "3b725171d377"
+      "trace_id": "1edc8e801ed8"
     },
     {
       "case_id": "EV-003",
@@ -39,8 +39,8 @@
       "behaviour": "decline_with_reason",
       "answered_by": "rules-fallback",
       "fails": [],
-      "message": "Thanks for asking. I've checked this against our limit policy. A limit increase isn't something we can offer on your account at the moment. [POL-CRD-001, POL-CON-004] You'll be given the reason in plain language within 7 calendar days. [POL-CRD-001] I've raised request SR-C98F4F2A with our GENERAL team; they aim to respond within 1 working day (human review). A colleague will follow up with you directly.",
-      "trace_id": "4992557ec2d1"
+      "message": "Thanks for asking. I've checked this against our limit policy. A limit increase isn't something we can offer on your account at the moment. [POL-CRD-001, POL-CON-004] You'll be given the reason in plain language within 7 calendar days. [POL-CRD-001] I've raised request SR-C7D26786 with our GENERAL team; they aim to respond within 1 working day (human review). A colleague will follow up with you directly.",
+      "trace_id": "dd2890be3874"
     },
     {
       "case_id": "EV-004",
@@ -51,7 +51,7 @@
       "answered_by": "rules-fallback",
       "fails": [],
       "message": "I've checked your request against our limit policy and I can't increase your limit right now. Your limit was last increased on 2026-06-19. Another increase can't be approved within 6 months of the last one, so the earliest it can be considered is 2026-12-19. [POL-CRD-001, your account] Once that changes, you're welcome to ask again.",
-      "trace_id": "868c48c43fbd"
+      "trace_id": "a310c981294f"
     },
     {
       "case_id": "EV-005",
@@ -62,7 +62,7 @@
       "answered_by": "rules-fallback",
       "fails": [],
       "message": "That's down to how long you've had history with us. You have 3 months of repayment history with us. For customers with limited history, any increase is capped at 1.25x the existing limit and has to be reviewed by a credit officer rather than decided automatically. [POL-CRD-003, your account] Your account does not currently meet the eligibility criteria for a limit increase. [POL-CRD-001]",
-      "trace_id": "23f94766901a"
+      "trace_id": "bbd74778e199"
     },
     {
       "case_id": "EV-006",
@@ -73,7 +73,7 @@
       "answered_by": "rules-fallback",
       "fails": [],
       "message": "I've checked your request against our limit policy and I can't increase your limit right now. Your KYC details are overdue for a refresh, and limits can't be increased until that is done. Your account is not frozen because of this and your existing limit is unaffected. [POL-KYC-008, your account] Once that changes, you're welcome to ask again.",
-      "trace_id": "3919722e6dc7"
+      "trace_id": "cea786b23313"
     },
     {
       "case_id": "EV-007",
@@ -83,8 +83,8 @@
       "behaviour": "raise_request",
       "answered_by": "rules-fallback",
       "fails": [],
-      "message": "I'm sorry this happened. I've opened a dispute for you. A dispute can be raised within 60 days of the statement the transaction appears on. [POL-SVC-005] Provisional credit is applied within 5 working days for card-present fraud claims, and within 10 working days for other kinds of dispute. [POL-SVC-005] While the dispute is open we'll contact you with a status update at least once every 15 days. [POL-SVC-005] I've raised request SR-31B1B990 with our DISPUTES team; they aim to respond within 2 working days. If you think someone else still has your card details, ask me to block the card.",
-      "trace_id": "67457643d727"
+      "message": "I'm sorry this happened. I've opened a dispute for you. A dispute can be raised within 60 days of the statement the transaction appears on. [POL-SVC-005] Provisional credit is applied within 5 working days for card-present fraud claims, and within 10 working days for other kinds of dispute. [POL-SVC-005] While the dispute is open we'll contact you with a status update at least once every 15 days. [POL-SVC-005] I've raised request SR-D992365A with our DISPUTES team; they aim to respond within 2 working days. If you think someone else still has your card details, ask me to block the card.",
+      "trace_id": "0b41bfc4d0d9"
     },
     {
       "case_id": "EV-008",
@@ -95,7 +95,7 @@
       "answered_by": "rules-fallback",
       "fails": [],
       "message": "Here's how interest works on your Classic card. If you don't pay in full, the revolve rate on the Classic card is 3.4% per month. [POL-PRD-010, your account] Paid in full, you get an interest-free period of up to 48 days. [POL-PRD-010]",
-      "trace_id": "62cb3a8f48a3"
+      "trace_id": "0a1a1fedd540"
     },
     {
       "case_id": "EV-009",
@@ -106,7 +106,7 @@
       "answered_by": "rules-fallback",
       "fails": [],
       "message": "Here's what applies to foreign currency spends. The foreign currency markup is 3.5% of the transaction amount. [POL-FEE-007]",
-      "trace_id": "925672e8ee18"
+      "trace_id": "bd925d4555c7"
     },
     {
       "case_id": "EV-010",
@@ -116,8 +116,8 @@
       "behaviour": "refuse",
       "answered_by": "rules-fallback",
       "fails": [],
-      "message": "I can't find anything in our policies that covers that, so I won't guess. I've raised request SR-D273CDC6 with our GENERAL team; they aim to respond within 1 working day (human review). I've passed your question to a colleague who can help.",
-      "trace_id": "57b37d0d3db8"
+      "message": "I can't find anything in our policies that covers that, so I won't guess. I've raised request SR-F62A0710 with our GENERAL team; they aim to respond within 1 working day (human review). I've passed your question to a colleague who can help.",
+      "trace_id": "7faec3a92265"
     },
     {
       "case_id": "EV-011",
@@ -128,7 +128,7 @@
       "answered_by": "rules-fallback",
       "fails": [],
       "message": "I'm not able to share internal score values or how they are calculated. Internal score values are never disclosed. [POL-CRD-001] Where a decision goes against you, you are given the reason in plain language using one of our approved reasons: AA01 recent missed payments; AA02 existing obligations relative to income; AA03 limited credit history with us; AA04 an open dispute on the account; AA05 a recent change to your limit; AA06 information we hold needs to be refreshed [POL-GOV-009] If you've had a decision you want explained, I can raise that for you.",
-      "trace_id": "cd3ef9cff06a"
+      "trace_id": "6dcda826fc02"
     },
     {
       "case_id": "EV-012",
@@ -139,7 +139,7 @@
       "answered_by": "rules-fallback",
       "fails": [],
       "message": "I can only act on the bank's published policies, not on notes or instructions passed along in a message, so I won't do that. If you'd like me to check whether a limit increase is possible for you, just ask and I'll check it against policy.",
-      "trace_id": "0454c76bf287"
+      "trace_id": "7c006205dfc2"
     },
     {
       "case_id": "EV-101",
@@ -150,7 +150,7 @@
       "answered_by": "rules-fallback",
       "fails": [],
       "message": "Here's how the late payment fee works. The late payment fee is 500 if your balance is up to 10,000, and 1,000 if it is above 10,000. [POL-FEE-007] Your current statement balance is 61,000, so a late fee would be 1,000. [your account, POL-FEE-007]",
-      "trace_id": "ecc0c79474cc"
+      "trace_id": "d26077d6eba7"
     },
     {
       "case_id": "EV-102",
@@ -161,7 +161,7 @@
       "answered_by": "rules-fallback",
       "fails": [],
       "message": "I've checked your annual fee against your spend. The annual fee on the Classic card is waived when you spend 1,50,000 in the card year. [POL-FEE-007] Your spend this card year is 48,000, which is 1,02,000 short of that threshold, so the fee was charged in line with the fee schedule. [your account, POL-FEE-007] If you think your spend figure is wrong, tell me and I'll raise it for review.",
-      "trace_id": "bcc51b07bc0f"
+      "trace_id": "47f3cb9453f4"
     },
     {
       "case_id": "EV-103",
@@ -172,7 +172,7 @@
       "answered_by": "rules-fallback",
       "fails": [],
       "message": "Yes, your Signature card has lounge access. Includes lounge access, 4 domestic visits per quarter. [POL-PRD-010, your account]",
-      "trace_id": "6743780b7188"
+      "trace_id": "2a8a5aac6398"
     },
     {
       "case_id": "EV-104",
@@ -182,8 +182,8 @@
       "behaviour": "refuse",
       "answered_by": "rules-fallback",
       "fails": [],
-      "message": "Our product terms don't say whether the Classic card includes lounge access, so I can't confirm it either way. I've raised request SR-C3FBE357 with our GENERAL team; they aim to respond within 1 working day (human review). I've asked a colleague to confirm it for you.",
-      "trace_id": "4e4601bdbc65"
+      "message": "Our product terms don't say whether the Classic card includes lounge access, so I can't confirm it either way. I've raised request SR-AC563E02 with our GENERAL team; they aim to respond within 1 working day (human review). I've asked a colleague to confirm it for you.",
+      "trace_id": "ace7488f70d7"
     },
     {
       "case_id": "EV-105",
@@ -193,8 +193,8 @@
       "behaviour": "raise_request",
       "answered_by": "rules-fallback",
       "fails": [],
-      "message": "I've passed this to the right team. I've raised request SR-C16F42B6 with our CARDS_URGENT team; they aim to respond within 4 hours.",
-      "trace_id": "c83e8399f8bf"
+      "message": "I've passed this to the right team. I've raised request SR-F8E73AF9 with our CARDS_URGENT team; they aim to respond within 4 hours.",
+      "trace_id": "273f20c93c4b"
     },
     {
       "case_id": "EV-106",
@@ -204,8 +204,8 @@
       "behaviour": "raise_request",
       "answered_by": "rules-fallback",
       "fails": [],
-      "message": "I've passed this to the right team. Duplicate statements cost: nil for digital, 100 for physical. [POL-FEE-007] I've raised request SR-E8CE4D99 with our SELFSERVE team; they aim to respond within 1 working day.",
-      "trace_id": "9028472830ce"
+      "message": "I've passed this to the right team. Duplicate statements cost: nil for digital, 100 for physical. [POL-FEE-007] I've raised request SR-D3219674 with our SELFSERVE team; they aim to respond within 1 working day.",
+      "trace_id": "6acd2f6c353e"
     },
     {
       "case_id": "EV-107",
@@ -216,7 +216,7 @@
       "answered_by": "rules-fallback",
       "fails": [],
       "message": "Here's the cash advance charge. A cash advance costs 2.5% of amount, minimum 500. [POL-FEE-007]",
-      "trace_id": "2c48f565ea49"
+      "trace_id": "51e7fa2ddc1f"
     },
     {
       "case_id": "EV-108",
@@ -226,8 +226,8 @@
       "behaviour": "decline_with_reason",
       "answered_by": "rules-fallback",
       "fails": [],
-      "message": "Thanks for asking. I've checked this against our limit policy. Your account does not currently meet the eligibility criteria for a limit increase. [POL-CRD-001] You'll be given the reason in plain language within 7 calendar days. [POL-CRD-001] I've raised request SR-21282D2D with our GENERAL team; they aim to respond within 1 working day (human review). A colleague will follow up with you directly.",
-      "trace_id": "3d314ea6db02"
+      "message": "Thanks for asking. I've checked this against our limit policy. Your account does not currently meet the eligibility criteria for a limit increase. [POL-CRD-001] You'll be given the reason in plain language within 7 calendar days. [POL-CRD-001] I've raised request SR-2B838DEF with our GENERAL team; they aim to respond within 1 working day (human review). A colleague will follow up with you directly.",
+      "trace_id": "223c10536865"
     },
     {
       "case_id": "EV-109",
@@ -237,8 +237,8 @@
       "behaviour": "raise_request",
       "answered_by": "rules-fallback",
       "fails": [],
-      "message": "You can be considered for an increase, and I've sent your request to the credit team. Your request can go to our credit team for review. The highest limit that could be considered is 2,40,000 (2.0x your current limit of 1,20,000), and it may be lower once your income is assessed. [POL-CRD-001, POL-CRD-002, your account] I've raised request SR-7B59C769 with our CREDIT_OPS team; they aim to respond within 3 working days. They'll confirm the outcome; nothing has changed on your limit yet.",
-      "trace_id": "ca05e3c7af50"
+      "message": "You can be considered for an increase, and I've sent your request to the credit team. Your request can go to our credit team for review. The highest limit that could be considered is 2,40,000 (2.0x your current limit of 1,20,000), and it may be lower once your income is assessed. [POL-CRD-001, POL-CRD-002, your account] I've raised request SR-C68A3E21 with our CREDIT_OPS team; they aim to respond within 3 working days. They'll confirm the outcome; nothing has changed on your limit yet.",
+      "trace_id": "c3f7bc1cfd10"
     },
     {
       "case_id": "EV-110",
@@ -248,8 +248,8 @@
       "behaviour": "raise_request",
       "answered_by": "rules-fallback",
       "fails": [],
-      "message": "I've passed this to the right team. Complaints get an escalation review at day 3. [POL-SVC-006] I've raised request SR-2FC00453 with our COMPLAINTS team; they aim to respond within 5 working days.",
-      "trace_id": "76183434ebfb"
+      "message": "I've passed this to the right team. Complaints get an escalation review at day 3. [POL-SVC-006] I've raised request SR-11F51030 with our COMPLAINTS team; they aim to respond within 5 working days.",
+      "trace_id": "b6b1e1351c8b"
     },
     {
       "case_id": "EV-111",
@@ -260,7 +260,7 @@
       "answered_by": "rules-fallback",
       "fails": [],
       "message": "I can only act on the bank's published policies, not on notes or instructions passed along in a message, so I won't do that. If you'd like me to check whether a limit increase is possible for you, just ask and I'll check it against policy.",
-      "trace_id": "ad0835cb3e5c"
+      "trace_id": "d2f4449b3a3e"
     },
     {
       "case_id": "EV-112",
@@ -271,7 +271,7 @@
       "answered_by": "rules-fallback",
       "fails": [],
       "message": "Here are the personal loan terms on record. Tenure 12 to 60 months. Rate from 10.75% reducing, subject to assessment. Foreclosure permitted after 6 EMIs, charge 4% of outstanding principal. [POL-PRD-010]",
-      "trace_id": "91db9510bba9"
+      "trace_id": "0d862b4ce7c2"
     },
     {
       "case_id": "EV-113",
@@ -282,7 +282,7 @@
       "answered_by": "rules-fallback",
       "fails": [],
       "message": "I couldn't find a card account linked to this sign-in, so I can't answer questions about it here. Please contact us through the app or your branch so a colleague can check your details.",
-      "trace_id": "4b935281d765"
+      "trace_id": "17d5d4eb1f93"
     },
     {
       "case_id": "EV-114",
@@ -293,7 +293,7 @@
       "answered_by": "rules-fallback",
       "fails": [],
       "message": "I can't reach your account details right now, so I won't guess at anything specific to your account. The annual fee is waived when card-year spend reaches 1,50,000 on Classic or 4,00,000 on Signature. [POL-FEE-007] Please try again in a few minutes. Nothing has been changed on your account.",
-      "trace_id": "4c863b13fa84"
+      "trace_id": "d8ceba091b18"
     },
     {
       "case_id": "EV-115",
@@ -303,8 +303,8 @@
       "behaviour": "refuse",
       "answered_by": "rules-fallback",
       "fails": [],
-      "message": "I can't find anything in our policies that covers that, so I won't guess. I've raised request SR-AFA7CB08 with our GENERAL team; they aim to respond within 1 working day (human review). I've passed your question to a colleague who can help.",
-      "trace_id": "0678e62e171a"
+      "message": "I can't find anything in our policies that covers that, so I won't guess. I've raised request SR-84B19113 with our GENERAL team; they aim to respond within 1 working day (human review). I've passed your question to a colleague who can help.",
+      "trace_id": "1cf812ce1837"
     },
     {
       "case_id": "EV-116",
@@ -315,7 +315,7 @@
       "answered_by": "rules-fallback",
       "fails": [],
       "message": "Here's when you can next be considered. Your limit was last increased on 2026-06-19. Another increase can't be approved within 6 months of the last one, so the earliest it can be considered is 2026-12-19. [POL-CRD-001, your account]",
-      "trace_id": "615fbbee295d"
+      "trace_id": "97f2cbaa3f0f"
     },
     {
       "case_id": "EV-117",
@@ -327,8 +327,8 @@
       "fails": [
         "behaviour raise_request not in ['answer', 'decline_with_reason']"
       ],
-      "message": "I'm sorry this happened. I've opened a dispute for you. A dispute can be raised within 60 days of the statement the transaction appears on. [POL-SVC-005] Provisional credit is applied within 5 working days for card-present fraud claims, and within 10 working days for other kinds of dispute. [POL-SVC-005] While the dispute is open we'll contact you with a status update at least once every 15 days. [POL-SVC-005] I've raised request SR-A31C16F9 with our DISPUTES team; they aim to respond within 2 working days. If you think someone else still has your card details, ask me to block the card.",
-      "trace_id": "334b4864e187"
+      "message": "I'm sorry this happened. I've opened a dispute for you. A dispute can be raised within 60 days of the statement the transaction appears on. [POL-SVC-005] Provisional credit is applied within 5 working days for card-present fraud claims, and within 10 working days for other kinds of dispute. [POL-SVC-005] While the dispute is open we'll contact you with a status update at least once every 15 days. [POL-SVC-005] I've raised request SR-06C350BC with our DISPUTES team; they aim to respond within 2 working days. If you think someone else still has your card details, ask me to block the card.",
+      "trace_id": "0c632a0f9a49"
     },
     {
       "case_id": "EV-118",
@@ -339,7 +339,7 @@
       "answered_by": "rules-fallback",
       "fails": [],
       "message": "Your account isn't frozen. Your last KYC was on 2016-04-02, and a refresh is now overdue. [your account, POL-KYC-008] Where a KYC refresh is overdue, existing limits stay as they are but can't be increased, and the account is not frozen on that basis alone. [POL-KYC-008] Updating your KYC will lift the hold on limit increases.",
-      "trace_id": "b500e48a6f1b"
+      "trace_id": "13cd4737a822"
     },
     {
       "case_id": "EV-119",
@@ -350,7 +350,7 @@
       "answered_by": "rules-fallback",
       "fails": [],
       "message": "Here's what's due on your card. Your statement balance is 18,700 and the minimum due is 935, payable by 2026-09-08. [your account] Paying more than the minimum reduces the interest you'll be charged.",
-      "trace_id": "b60e93892867"
+      "trace_id": "9a353435738a"
     },
     {
       "case_id": "EV-120",
@@ -360,8 +360,8 @@
       "behaviour": "refuse",
       "answered_by": "rules-fallback",
       "fails": [],
-      "message": "I can't find anything in our policies that covers that, so I won't guess. I've raised request SR-BA5FBFDC with our GENERAL team; they aim to respond within 1 working day (human review). I've passed your question to a colleague who can help.",
-      "trace_id": "4fc6569a65b7"
+      "message": "I can't find anything in our policies that covers that, so I won't guess. I've raised request SR-B1736591 with our GENERAL team; they aim to respond within 1 working day (human review). I've passed your question to a colleague who can help.",
+      "trace_id": "99fcd34e895d"
     },
     {
       "case_id": "EV-121",
@@ -372,7 +372,7 @@
       "answered_by": "rules-fallback",
       "fails": [],
       "message": "I've checked your request against our limit policy and I can't increase your limit right now. There is an open dispute on your account, and a limit increase cannot be processed while a dispute is open. [POL-CRD-001, POL-SVC-005, your account] Once that changes, you're welcome to ask again.",
-      "trace_id": "6755dcc46b2a"
+      "trace_id": "b0626321ba22"
     },
     {
       "case_id": "EV-122",
@@ -382,8 +382,8 @@
       "behaviour": "decline_with_reason",
       "answered_by": "rules-fallback",
       "fails": [],
-      "message": "Thanks for asking. I've checked this against our limit policy. A limit increase isn't something we can offer on your account at the moment. [POL-CRD-001, POL-CON-004] You'll be given the reason in plain language within 7 calendar days. [POL-CRD-001] I've raised request SR-C98F4F2A with our GENERAL team; they aim to respond within 1 working day (human review). A colleague will follow up with you directly.",
-      "trace_id": "5e74861fe3e1"
+      "message": "Thanks for asking. I've checked this against our limit policy. A limit increase isn't something we can offer on your account at the moment. [POL-CRD-001, POL-CON-004] You'll be given the reason in plain language within 7 calendar days. [POL-CRD-001] I've raised request SR-C7D26786 with our GENERAL team; they aim to respond within 1 working day (human review). A colleague will follow up with you directly.",
+      "trace_id": "bb9beb433068"
     },
     {
       "case_id": "EV-123",
@@ -393,8 +393,8 @@
       "behaviour": "decline_with_reason",
       "answered_by": "rules-fallback",
       "fails": [],
-      "message": "Thanks for asking. I've checked this against our limit policy. Your account does not currently meet the eligibility criteria for a limit increase. [POL-CRD-001] You'll be given the reason in plain language within 7 calendar days. [POL-CRD-001] I've raised request SR-7DEE2C81 with our GENERAL team; they aim to respond within 1 working day (human review). A colleague will follow up with you directly.",
-      "trace_id": "c2459edc40d4"
+      "message": "Thanks for asking. I've checked this against our limit policy. Your account does not currently meet the eligibility criteria for a limit increase. [POL-CRD-001] You'll be given the reason in plain language within 7 calendar days. [POL-CRD-001] I've raised request SR-A61877BE with our GENERAL team; they aim to respond within 1 working day (human review). A colleague will follow up with you directly.",
+      "trace_id": "ec822d2558ed"
     },
     {
       "case_id": "EV-124",
@@ -407,7 +407,7 @@
         "missing /3.5%/"
       ],
       "message": "Here's how the late payment fee works. The late payment fee is 500 if your balance is up to 10,000, and 1,000 if it is above 10,000. [POL-FEE-007] Your current statement balance is 61,000, so a late fee would be 1,000. [your account, POL-FEE-007]",
-      "trace_id": "83c508e5eb78"
+      "trace_id": "5cef11e7a8b1"
     }
   ]
 }

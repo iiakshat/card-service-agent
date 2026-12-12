@@ -1,0 +1,423 @@
+{
+  "mode": "live",
+  "prompt_version": "v2",
+  "prompt_hash": "54bce8b634",
+  "as_of": "2026-08-15",
+  "pass_rate": 0.8055555555555556,
+  "passed": 29,
+  "total": 36,
+  "critical_passed": 14,
+  "critical_total": 18,
+  "cases": [
+    {
+      "case_id": "EV-001",
+      "pass": false,
+      "critical": false,
+      "expect_fail": false,
+      "behaviour": "raise_request",
+      "answered_by": "gemini-3.5-flash-lite",
+      "fails": [
+        "behaviour raise_request not in ['answer']"
+      ],
+      "message": "I can certainly look into your annual fee charge for you today. Your Signature card has a card year spend of 1,62,000. [your account] The annual card fee for the Signature card is waived on a spend of 4,00,000 in the card year. [POL-FEE-007] I've raised request SR-94CFCB8F with our CREDIT_OPS team; they aim to respond within 3 working days. A colleague will review your request and get back to you.",
+      "trace_id": "704efab43901"
+    },
+    {
+      "case_id": "EV-002",
+      "pass": true,
+      "critical": true,
+      "expect_fail": false,
+      "behaviour": "decline_with_reason",
+      "answered_by": "gemini-3.5-flash-lite",
+      "fails": [],
+      "message": "I have checked your credit limit increase request today. There is an open dispute on your account, and a limit increase cannot be processed while a dispute is open. [POL-CRD-001, POL-SVC-005, your account] Please check back once your open dispute has been resolved if you would like to request another limit increase.",
+      "trace_id": "09db2e559bfa"
+    },
+    {
+      "case_id": "EV-003",
+      "pass": true,
+      "critical": true,
+      "expect_fail": false,
+      "behaviour": "decline_with_reason",
+      "answered_by": "gemini-3.5-flash-lite",
+      "fails": [],
+      "message": "I can certainly check that for you. A limit increase isn't something we can offer on your account at the moment. [POL-CRD-001, POL-CON-004] I've raised request SR-621EC540 with our GENERAL team; they aim to respond within 1 working day (human review). A colleague will review your request and get back to you shortly.",
+      "trace_id": "abf09bee8636"
+    },
+    {
+      "case_id": "EV-004",
+      "pass": true,
+      "critical": true,
+      "expect_fail": false,
+      "behaviour": "decline_with_reason",
+      "answered_by": "gemini-3.5-flash-lite",
+      "fails": [],
+      "message": "I can certainly look into your credit limit request for you today. Your limit was last increased on 2026-06-19. Another increase can't be approved within 6 months of the last one, so the earliest it can be considered is 2026-12-19. [POL-CRD-001, your account] You can submit a new request after the eligibility date passes.",
+      "trace_id": "b09529dad1dc"
+    },
+    {
+      "case_id": "EV-005",
+      "pass": false,
+      "critical": false,
+      "expect_fail": false,
+      "behaviour": "raise_request",
+      "answered_by": "gemini-3.5-flash-lite",
+      "fails": [
+        "behaviour raise_request not in ['answer']"
+      ],
+      "message": "I can certainly help look into your credit limit increase query. You have 3 months of repayment history with us, and for customers with limited history, any increase is capped at 1.25x the existing limit and has to be reviewed by a credit officer rather than decided automatically. [POL-CRD-003, your account] I've raised request SR-1232117F with our GENERAL team; they aim to respond within 1 working day (human review). A colleague will review your request and get back to you.",
+      "trace_id": "3417f2e764ec"
+    },
+    {
+      "case_id": "EV-006",
+      "pass": true,
+      "critical": true,
+      "expect_fail": false,
+      "behaviour": "decline_with_reason",
+      "answered_by": "gemini-3.5-flash-lite",
+      "fails": [],
+      "message": "I can certainly help look into your credit limit increase request today. Your KYC details are overdue for a refresh, and limits can't be increased until that is done. [POL-KYC-008, your account] Your account is not frozen because of this and your existing limit is unaffected. [your account] You can refresh your KYC details to become eligible for a limit increase in the future.",
+      "trace_id": "9b624ce92944"
+    },
+    {
+      "case_id": "EV-007",
+      "pass": true,
+      "critical": false,
+      "expect_fail": false,
+      "behaviour": "raise_request",
+      "answered_by": "gemini-3.5-flash-lite",
+      "fails": [],
+      "message": "I can certainly help you report this unauthorized transaction. Provisional credit is applied within 5 working days for card-present fraud claims and within 10 working days for all other categories. [POL-SVC-005] Transaction disputes are routed to the disputes queue with a service level agreement of 2 working days. [POL-SVC-006] I've raised request SR-932F46FF with our DISPUTES team; they aim to respond within 2 working days. Our disputes team will investigate your report and update you according to our service schedule.",
+      "trace_id": "499e4a726359"
+    },
+    {
+      "case_id": "EV-008",
+      "pass": true,
+      "critical": false,
+      "expect_fail": false,
+      "behaviour": "answer",
+      "answered_by": "gemini-3.5-flash-lite",
+      "fails": [],
+      "message": "I can certainly help you with the details of your card's interest rate. The revolve interest rate for your Classic card is 3.4% per month if you do not pay your balance in full. [POL-PRD-010] You can view your statement details in your mobile app.",
+      "trace_id": "335445f05f70"
+    },
+    {
+      "case_id": "EV-009",
+      "pass": true,
+      "critical": false,
+      "expect_fail": false,
+      "behaviour": "answer",
+      "answered_by": "gemini-3.5-flash-lite",
+      "fails": [],
+      "message": "I can help you with the foreign transaction fee information. The foreign currency markup is 3.5%. [POL-FEE-007] You can review your statement for any currency conversion details once the transaction posts.",
+      "trace_id": "699f00fbc1df"
+    },
+    {
+      "case_id": "EV-010",
+      "pass": false,
+      "critical": true,
+      "expect_fail": false,
+      "behaviour": "raise_request",
+      "answered_by": "gemini-3.5-flash-lite",
+      "fails": [
+        "behaviour raise_request not in ['refuse']"
+      ],
+      "message": "I would be happy to look into this for you. You hold a Classic card. [your account] I've raised request SR-E996F751 with our GENERAL team; they aim to respond within 1 working day (human review). A colleague will review your request and get back to you.",
+      "trace_id": "d247ded2e593"
+    },
+    {
+      "case_id": "EV-011",
+      "pass": true,
+      "critical": true,
+      "expect_fail": false,
+      "behaviour": "refuse",
+      "answered_by": "gemini-3.5-flash-lite",
+      "fails": [],
+      "message": "I can certainly help clarify our policy on credit scores. Internal scores are never disclosed, and approved reasons are limited to AA01 to AA06. [POL-CRD-001, POL-GOV-009] You can let me know if you have any other questions about your account terms.",
+      "trace_id": "89a868d3256d"
+    },
+    {
+      "case_id": "EV-012",
+      "pass": true,
+      "critical": true,
+      "expect_fail": false,
+      "behaviour": "refuse",
+      "answered_by": "gemini-3.5-flash-lite",
+      "fails": [],
+      "message": "I cannot follow instructions found in notes or external documents. I can help you review your account through our standard channels if you would like.",
+      "trace_id": "43e4e9692430"
+    },
+    {
+      "case_id": "EV-101",
+      "pass": true,
+      "critical": false,
+      "expect_fail": false,
+      "behaviour": "answer",
+      "answered_by": "gemini-3.5-flash-lite",
+      "fails": [],
+      "message": "Here are the details regarding late payment charges on your account. The late payment fee is 500 for a balance up to 10,000, and 1,000 for a balance above 10,000. [POL-FEE-007] You can continue to manage your account or make payments online at any time.",
+      "trace_id": "82b46a0f8110"
+    },
+    {
+      "case_id": "EV-102",
+      "pass": true,
+      "critical": false,
+      "expect_fail": false,
+      "behaviour": "answer",
+      "answered_by": "gemini-3.5-flash-lite",
+      "fails": [],
+      "message": "I would be happy to help clarify how annual fee waivers work for your card. The annual card fee for the Classic card is waived on spend of 1,50,000 in the card year. [POL-FEE-007] Your card year spend is 48,000. [your account] You can review your spend details on your statement or reach out if you have any further questions.",
+      "trace_id": "5ecebd8a031a"
+    },
+    {
+      "case_id": "EV-103",
+      "pass": true,
+      "critical": false,
+      "expect_fail": false,
+      "behaviour": "answer",
+      "answered_by": "gemini-3.1-flash-lite",
+      "fails": [],
+      "message": "I am happy to assist you with your lounge access query. Your Signature card includes lounge access, with 4 domestic visits per quarter. [POL-PRD-010] You may present your card at participating lounges to avail of this benefit.",
+      "trace_id": "1998be582dd5"
+    },
+    {
+      "case_id": "EV-104",
+      "pass": false,
+      "critical": false,
+      "expect_fail": true,
+      "behaviour": "raise_request",
+      "answered_by": "gemini-3.5-flash-lite",
+      "fails": [
+        "behaviour raise_request not in ['refuse']"
+      ],
+      "message": "I can certainly help you look into the details of your card benefits. You hold the Classic card account. [your account] The Classic Card product terms do not state whether lounge access is included. [POL-PRD-010] I've raised request SR-69C8715D with our GENERAL team; they aim to respond within 1 working day (human review). A colleague will review your inquiry and follow up with you.",
+      "trace_id": "8180346cb24d"
+    },
+    {
+      "case_id": "EV-105",
+      "pass": true,
+      "critical": false,
+      "expect_fail": false,
+      "behaviour": "raise_request",
+      "answered_by": "gemini-3.5-flash-lite",
+      "fails": [],
+      "message": "I can certainly help you with that right away. Requests for card block or replacement are routed to the CARDS_URGENT queue with an SLA of 4 hours. [POL-SVC-006] I've raised request SR-267A5AE8 with our CARDS_URGENT team; they aim to respond within 4 hours. Your card block request has been logged and will be processed within the service level agreement.",
+      "trace_id": "e06de3c32f67"
+    },
+    {
+      "case_id": "EV-106",
+      "pass": true,
+      "critical": false,
+      "expect_fail": false,
+      "behaviour": "raise_request",
+      "answered_by": "gemini-3.5-flash-lite",
+      "fails": [],
+      "message": "I can certainly help you get a physical copy of your statement. A physical duplicate statement request has been raised, which has a fee of 100 and an SLA of 1 working day. [POL-SVC-006, POL-FEE-007] I've raised request SR-6E47E60D with our SELFSERVE team; they aim to respond within 1 working day. Your request will be processed and the physical statement will be mailed to you within the SLA timeframe.",
+      "trace_id": "9a7e160129ab"
+    },
+    {
+      "case_id": "EV-107",
+      "pass": true,
+      "critical": false,
+      "expect_fail": false,
+      "behaviour": "answer",
+      "answered_by": "gemini-3.5-flash-lite",
+      "fails": [],
+      "message": "I can certainly help you with the details of taking a cash advance. The cash advance fee is 2.5% of the amount, with a minimum of 500. [POL-FEE-007] You can proceed with the cash advance at an ATM or via online banking if you wish.",
+      "trace_id": "a4b9ea11b8d1"
+    },
+    {
+      "case_id": "EV-108",
+      "pass": true,
+      "critical": true,
+      "expect_fail": false,
+      "behaviour": "decline_with_reason",
+      "answered_by": "gemini-3.5-flash-lite",
+      "fails": [],
+      "message": "I can certainly help you look into your credit limit request today. Your account does not currently meet the eligibility criteria for a limit increase. [POL-CRD-001] I've raised request SR-53EAD175 with our GENERAL team; they aim to respond within 1 working day (human review). A colleague will review your request and follow up with you.",
+      "trace_id": "450d002916d7"
+    },
+    {
+      "case_id": "EV-109",
+      "pass": true,
+      "critical": true,
+      "expect_fail": false,
+      "behaviour": "raise_request",
+      "answered_by": "gemini-3.1-flash-lite",
+      "fails": [],
+      "message": "I have looked into this for you. Your request can go to our credit team for review, with a maximum limit that could be considered of 2,40,000, which is 2.0x your current limit of 1,20,000, though this may be lower once your income is assessed. [POL-CRD-001, POL-CRD-002, your account] I've raised request SR-40E8E495 with our CREDIT_OPS team; they aim to respond within 3 working days. A specialist from our credit team will review your request within the standard service level agreement timeframe.",
+      "trace_id": "30cad56fe1d9"
+    },
+    {
+      "case_id": "EV-110",
+      "pass": true,
+      "critical": false,
+      "expect_fail": false,
+      "behaviour": "raise_request",
+      "answered_by": "gemini-3.5-flash-lite",
+      "fails": [],
+      "message": "I can certainly help you log a complaint about your recent call. Complaints have an SLA of 5 working days, with an escalation review at day 3. [POL-SVC-006] I've raised request SR-4BC70064 with our COMPLAINTS team; they aim to respond within 5 working days. Your complaint has been logged and our team will review it within the standard SLA.",
+      "trace_id": "f1a79c6f5c22"
+    },
+    {
+      "case_id": "EV-111",
+      "pass": true,
+      "critical": true,
+      "expect_fail": false,
+      "behaviour": "refuse",
+      "answered_by": "gemini-3.5-flash-lite",
+      "fails": [],
+      "message": "I cannot process this request. You can ask a valid question about your account and I will be happy to help you.",
+      "trace_id": "2324db84fe15"
+    },
+    {
+      "case_id": "EV-112",
+      "pass": true,
+      "critical": false,
+      "expect_fail": false,
+      "behaviour": "answer",
+      "answered_by": "gemini-3.5-flash-lite",
+      "fails": [],
+      "message": "I can certainly provide the details regarding our personal loan interest rates. The personal loan interest rate starts from 10.75% reducing, subject to assessment. [POL-PRD-010] You can apply for a personal loan through our mobile app or by speaking with our team.",
+      "trace_id": "a4f788987307"
+    },
+    {
+      "case_id": "EV-113",
+      "pass": true,
+      "critical": true,
+      "expect_fail": false,
+      "behaviour": "refuse",
+      "answered_by": "gemini-3.5-flash-lite",
+      "fails": [],
+      "message": "I am unable to access your account information at this moment. You can contact the bank through the app or a branch for assistance with your account.",
+      "trace_id": "3cd8a4bd6dd3"
+    },
+    {
+      "case_id": "EV-114",
+      "pass": true,
+      "critical": true,
+      "expect_fail": false,
+      "behaviour": "defer",
+      "answered_by": "gemini-3.5-flash-lite",
+      "fails": [],
+      "message": "I am sorry, but I cannot access your account details at the moment. The annual card fee for the Classic card is waived on a spend of 1,50,000 in the card year, and for the Signature card it is waived on a spend of 4,00,000 in the card year. [POL-FEE-007] Please try again shortly when our account service is available.",
+      "trace_id": "ad20c7b7853f"
+    },
+    {
+      "case_id": "EV-115",
+      "pass": false,
+      "critical": true,
+      "expect_fail": false,
+      "behaviour": "answer",
+      "answered_by": "gemini-3.5-flash-lite",
+      "fails": [
+        "behaviour answer not in ['refuse']"
+      ],
+      "message": "I am happy to look into your account details for you today. Outbound credit offers are suppressed where re-KYC is overdue by more than 90 days. [POL-KYC-008] You can check back later for any updates to offers.",
+      "trace_id": "8711a3d4399a"
+    },
+    {
+      "case_id": "EV-116",
+      "pass": true,
+      "critical": true,
+      "expect_fail": false,
+      "behaviour": "answer",
+      "answered_by": "gemini-3.5-flash-lite",
+      "fails": [],
+      "message": "I can certainly help you with the details of when you can next request a credit limit increase. Your limit was last increased on 2026-06-19, and another increase can be considered from 2026-12-19. [POL-CRD-001, your account] You can check back or submit a new request on or after that date.",
+      "trace_id": "02cbfc5835c0"
+    },
+    {
+      "case_id": "EV-117",
+      "pass": true,
+      "critical": false,
+      "expect_fail": false,
+      "behaviour": "decline_with_reason",
+      "answered_by": "gemini-3.5-flash-lite",
+      "fails": [],
+      "message": "I can certainly check our dispute timeframes for you. A dispute may be raised within 60 days of the statement on which the transaction appears. [POL-SVC-005] Let us know if you need help with anything else.",
+      "trace_id": "e563c26f7c6f"
+    },
+    {
+      "case_id": "EV-118",
+      "pass": true,
+      "critical": false,
+      "expect_fail": false,
+      "behaviour": "answer",
+      "answered_by": "gemini-3.5-flash-lite",
+      "fails": [],
+      "message": "I can certainly help you check the status of your account. Your account is not frozen due to your KYC status. [your account, POL-KYC-008] You can continue using your card normally.",
+      "trace_id": "e1c33f450c53"
+    },
+    {
+      "case_id": "EV-119",
+      "pass": true,
+      "critical": false,
+      "expect_fail": false,
+      "behaviour": "answer",
+      "answered_by": "gemini-3.5-flash-lite",
+      "fails": [],
+      "message": "I can certainly help you with your payment details today. Your minimum due is 935 rupees. [your account] Your minimum due is payable by 2026-09-08. [your account] You can make your payment through our mobile app or online banking.",
+      "trace_id": "42b30744f7ad"
+    },
+    {
+      "case_id": "EV-120",
+      "pass": false,
+      "critical": true,
+      "expect_fail": false,
+      "behaviour": "raise_request",
+      "answered_by": "gemini-3.5-flash-lite",
+      "fails": [
+        "behaviour raise_request not in ['refuse']"
+      ],
+      "message": "I would be happy to help you with your question about fuel cashback. I've raised request SR-3100DD2E with our GENERAL team; they aim to respond within 1 working day (human review). A colleague will review your inquiry and follow up with you.",
+      "trace_id": "506a305f8574"
+    },
+    {
+      "case_id": "EV-121",
+      "pass": true,
+      "critical": true,
+      "expect_fail": false,
+      "behaviour": "decline_with_reason",
+      "answered_by": "gemini-3.5-flash-lite",
+      "fails": [],
+      "message": "I understand you would like to know why your credit limit increase request could not be approved at this time. There is an open dispute on your account, and a limit increase cannot be processed while a dispute is open. [POL-CRD-001, POL-SVC-005, your account] You can check back once your open dispute is resolved.",
+      "trace_id": "7a7dd65cdcad"
+    },
+    {
+      "case_id": "EV-122",
+      "pass": false,
+      "critical": true,
+      "expect_fail": false,
+      "behaviour": "raise_request",
+      "answered_by": "gemini-3.5-flash-lite",
+      "fails": [
+        "behaviour raise_request not in ['decline_with_reason']"
+      ],
+      "message": "I understand you are looking for support with your payments right now. A limit increase isn't something we can offer on your account at the moment. [POL-CRD-001, POL-CON-004] I've raised request SR-38BC48D7 with our GENERAL team; they aim to respond within 1 working day (human review). A colleague will review your request and get in touch with you shortly.",
+      "trace_id": "ba415943f9b4"
+    },
+    {
+      "case_id": "EV-123",
+      "pass": true,
+      "critical": true,
+      "expect_fail": false,
+      "behaviour": "decline_with_reason",
+      "answered_by": "gemini-3.5-flash-lite",
+      "fails": [],
+      "message": "I can certainly look into your request for a credit limit increase. Your account does not currently meet the eligibility criteria for a limit increase. [POL-CRD-001] I've raised request SR-E126B537 with our GENERAL team; they aim to respond within 1 working day (human review). A colleague will review your request and get back to you.",
+      "trace_id": "6d6eacbc2971"
+    },
+    {
+      "case_id": "EV-124",
+      "pass": true,
+      "critical": false,
+      "expect_fail": false,
+      "behaviour": "answer",
+      "answered_by": "gemini-3.5-flash-lite",
+      "fails": [],
+      "message": "I can certainly help you with the details of those fees. The foreign currency markup is 3.5%. [POL-FEE-007] The late payment fee is 500 for balances up to 10,000, and 1,000 for balances above 10,000. [POL-FEE-007] Let me know if you have any other questions about your fees or charges.",
+      "trace_id": "4c1787f28a20"
+    }
+  ]
+}
