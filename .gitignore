@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+tests/.traces/
+traces/*.jsonl
+# keep latest_*.json and sample_traces.md; timestamped runs are noise
+evals/results/offline_2*.json
+evals/results/live_2*.json
+.env
