@@ -23,11 +23,7 @@ _load_dotenv()
 AS_OF = date.fromisoformat(os.getenv("AGENT_AS_OF", "2026-08-15"))
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
-# These are the models the live evals actually ran on (EVAL_LOG.md runs 2-3).
-# Both passed scripts/gemini_probe.py on 2026-12-13. Not chosen:
-#   3.8-flash: 503 "high demand", 30-50s per call when it answered
-#   3.6-flash: probably stronger, but the free tier allows 20 requests/day and one
-#              eval needs ~110, so it was never evaluated. First thing to try on a paid key.
+# The models the live evals ran on. Why not others: EVAL_LOG.md.
 PRIMARY_MODEL = os.getenv("AGENT_MODEL", "gemini-3.5-flash-lite")
 FALLBACK_MODEL = os.getenv("AGENT_FALLBACK_MODEL", "gemini-3.1-flash-lite")
 THINKING_LEVEL = os.getenv("AGENT_THINKING_LEVEL") or None   # low|medium|high; None = model default. "minimal" 400s on 3.8-flash
@@ -38,11 +34,8 @@ PROMPT_VERSION = os.getenv("AGENT_PROMPT_VERSION", "v2")   # v1 = first live run
 PROMPT_DIR = ROOT / "prompts"
 TRACE_DIR = Path(os.getenv("AGENT_TRACE_DIR", ROOT / "traces"))
 
-# $ per million tokens: (input, output incl. thinking, cached input).
-# Source: aistudio.google.com/docs/pricing, read 2026-12-13, Standard tier.
-# 3.6-flash prices DOUBLE on 2027-01-01 ($1.50 / $7.50 / $0.15).
-# The flash-lite row came from a less reliable part of the page; check before quoting.
-# Free tier is $0 for both, so on a free key the real cost is zero.
+# $ per million tokens: (input, output incl. thinking, cached input). Standard tier,
+# aistudio.google.com/docs/pricing, 2026-12-13. 3.6-flash doubles on 2027-01-01.
 PRICES = {
     "gemini-3.6-flash": (0.75, 3.75, 0.075),
     "gemini-3.5-flash-lite": (0.30, 2.50, 0.03),

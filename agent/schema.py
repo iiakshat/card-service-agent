@@ -47,8 +47,8 @@ class AgentResponse(BaseModel):
     trace_id: str
 
 
-# Hand-written JSON schema for output_config.format. Kept in step with
-# ModelOutput by tests/test_schema.py.
+# Parameters of the submit_answer function the model must call.
+# tests/test_rules_and_guards.py checks it stays in step with ModelOutput.
 MODEL_OUTPUT_JSON_SCHEMA = {
     "type": "object",
     "properties": {

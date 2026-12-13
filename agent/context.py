@@ -108,12 +108,8 @@ class RunContext:
 
     # --- raise_service_request ------------------------------------------------
     def raise_request(self, category: str, summary: str) -> dict:
-        # A limit review ticket only goes to CREDIT_OPS when the rules say "refer".
-        # Found in the first live eval: the model sent not-eligible customers there,
-        # the guard blocked the reply, but the ticket already existed. Prevent, don't detect.
-        # Run 2: an annual-fee question got a CREDIT_OPS ticket because the customer
-        # happened to be eligible. So the limit check must have been run *for this
-        # question* first; the tool no longer runs it on the model's behalf.
+        # CREDIT_OPS only after the limit check for this question said "refer".
+        # Blocked here, not in the guard, because by guard time the ticket would already exist.
         if category == "CREDIT_OPS":
             lc = self.limit_result
             if lc is None or lc.outcome != "refer":
