@@ -2,7 +2,7 @@
 get to recompute them.
 
 Every policy number used here also appears in the corpus, and
-tests/test_rules.py::test_policy_numbers_still_in_corpus fails if a document is
+tests/test_rules_and_guards.py::test_policy_numbers_still_in_corpus fails if a document is
 edited and this file isn't. That's the drift alarm.
 
 Each Finding carries the chunk ids it rests on, so citations come from the
